@@ -1,271 +1,204 @@
-# Barangay Complaint and Incident Report Monitoring System
+<p align="center">
+  <img width="250" src="https://raw.githubusercontent.com/yargs/yargs/main/yargs-logo.png">
+</p>
+<h1 align="center"> Yargs </h1>
+<p align="center">
+  <b >Yargs be a node.js library fer hearties tryin' ter parse optstrings</b>
+</p>
 
-A full-stack web application for Barangay San Francisco to allow residents to report incidents and complaints, and for barangay personnel to manage and monitor them.
+<br>
 
-## Features
+![ci](https://github.com/yargs/yargs/workflows/ci/badge.svg)
+[![NPM version][npm-image]][npm-url]
+[![js-standard-style][standard-image]][standard-url]
+[![Coverage][coverage-image]][coverage-url]
+[![Conventional Commits][conventional-commits-image]][conventional-commits-url]
+[![Slack][slack-image]][slack-url]
 
-### For Residents
-- **Registration System**: Create account with personal information
-- **Login System**: Secure authentication
-- **Dashboard**: View personal statistics and recent reports
-- **Submit Reports**: Create detailed incident/complaint reports
-- **Manage Reports**: View, edit, and delete own reports
-- **Track Status**: Monitor report status (Pending, Ongoing, Resolved)
+## Description
+Yargs helps you build interactive command line tools, by parsing arguments and generating an elegant user interface.
 
-### For Admin (Barangay Personnel)
-- **Admin Dashboard**: Overview of all reports and statistics
-- **Manage Reports**: View all reports, update status, delete reports
-- **Resident Directory**: View all registered residents
-- **Transaction History**: Monitor system activities and logs
-- **Search & Filter**: Advanced filtering for reports and logs
+It gives you:
 
-## Tech Stack
+* commands and (grouped) options (`my-program.js serve --port=5000`).
+* a dynamically generated help menu based on your arguments:
 
-- **Backend**: Node.js with Express.js
-- **Frontend**: HTML5, CSS3, JavaScript (Vanilla)
-- **Database**: MySQL 5.7+
-- **Authentication**: Session-based with bcrypt
-- **UI**: Responsive design with modern CSS
+```
+mocha [spec..]
 
-## Installation & Setup
+Run tests with Mocha
 
-### Prerequisites
-- Node.js (version 14 or higher)
-- npm (Node Package Manager)
-- MySQL Server (version 5.7 or higher)
+Commands
+  mocha inspect [spec..]  Run tests with Mocha                         [default]
+  mocha init <path>       create a client-side Mocha setup at <path>
 
-### Step 1: Install MySQL Server
-Make sure MySQL is installed and running on your system:
+Rules & Behavior
+  --allow-uncaught           Allow uncaught errors to propagate        [boolean]
+  --async-only, -A           Require all tests to use a callback (async) or
+                             return a Promise                          [boolean]
+```
 
-**Windows (XAMPP/WAMP):**
-- Download and install XAMPP or WAMP
-- Start MySQL from the control panel
-- Default credentials: username='root', password=''
+* bash-completion shortcuts for commands and options.
+* and [tons more](/docs/api.md).
 
-**macOS (MAMP/Homebrew):**
-- Install MAMP or use Homebrew: `brew install mysql`
-- Start MySQL service
-- Note your MySQL credentials
+## Installation
 
-**Linux:**
-- Install MySQL: `sudo apt-get install mysql-server`
-- Start service: `sudo systemctl start mysql`
-- Secure installation: `sudo mysql_secure_installation`
-
-### Step 2: Configure Database
-1. Open the `db-config.js` file
-2. Update the MySQL credentials:
-   ```javascript
-   module.exports = {
-       host: 'localhost',
-       user: 'your_mysql_username',    // Usually 'root'
-       password: 'your_mysql_password', // Your MySQL password
-       database: 'barangay_system',
-       charset: 'utf8mb4'
-   };
-   ```
-
-### Step 3: Install Node Dependencies
+Stable version:
 ```bash
-npm install
+npm i yargs
 ```
 
-### Step 4: Start the Application
+Bleeding edge version with the most recent features:
 ```bash
-# For development
-npm run dev
-
-# For production
-npm start
+npm i yargs@next
 ```
 
-The application will:
-- Automatically create the `barangay_system` database
-- Create all necessary tables
-- Create the default admin user
-- Start on `http://localhost:3000`
+## Usage
 
-### Step 5: Access the System
-- **Default Admin Account**:
-  - Username: `admin`
-  - Password: `admin123`
-
-- **Resident Registration**: New users can register through the registration page
-
-## Database Structure
-
-The system uses MySQL with the following tables:
-
-### Users Table
-- `id` - Primary key
-- `full_name` - Resident's full name
-- `age` - Age
-- `gender` - Gender
-- `username` - Unique username
-- `password` - Hashed password
-- `contact_number` - Contact information
-- `address` - Address/Purok
-- `role` - User role (resident/admin)
-- `last_login` - Last login timestamp
-- `created_at` - Account creation timestamp
-
-### Reports Table
-- `id` - Primary key
-- `user_id` - Foreign key to users table
-- `description` - Incident description
-- `date_time` - When incident occurred
-- `location` - Location of incident
-- `involved_persons` - People involved
-- `cause` - Possible cause
-- `status` - Report status (pending/ongoing/resolved)
-- `created_at` - Report creation timestamp
-
-### Logs Table
-- `id` - Primary key
-- `user_id` - Foreign key to users table
-- `action` - Action performed
-- `timestamp` - When action occurred
-
-## File Structure
-
-```
-barangay-complaint-system/
-├── server.js              # Main server file
-├── package.json           # Dependencies and scripts
-├── db-config.js           # MySQL database configuration
-├── public/               # Frontend files
-│   ├── style.css         # Global styles
-│   ├── login.html        # Login page
-│   ├── register.html     # Registration page
-│   ├── resident-dashboard.html    # Resident dashboard
-│   ├── new-report.html   # Submit new report
-│   ├── my-reports.html   # View resident's reports
-│   ├── admin-dashboard.html       # Admin dashboard
-│   ├── manage-reports.html        # Manage all reports
-│   ├── resident-directory.html    # View residents
-│   └── transaction-history.html   # System logs
-└── README.md             # This file
-```
-
-## API Endpoints
-
-### Authentication
-- `POST /login` - User login
-- `POST /register` - User registration
-- `POST /logout` - User logout
-
-### User Info
-- `GET /api/user-info` - Get current user information
-
-### Reports
-- `GET /api/reports` - Get reports (user's own or all for admin)
-- `POST /api/reports` - Create new report
-- `PUT /api/reports/:id` - Update report details
-- `PUT /api/reports/:id/status` - Update report status (admin only)
-- `DELETE /api/reports/:id` - Delete report
-
-### Admin Only
-- `GET /api/residents` - Get all residents
-- `GET /api/logs` - Get system logs
-- `GET /api/statistics` - Get dashboard statistics
-
-## Usage Instructions
-
-### For Residents
-1. **Register**: Create an account with your personal information
-2. **Login**: Use your credentials to access the system
-3. **Submit Report**: Fill out the incident report form with detailed information
-4. **Track Reports**: View your submitted reports and their current status
-5. **Edit/Delete**: Modify or remove your own reports as needed
-
-### For Admin
-1. **Login**: Use admin credentials (default: admin/admin123)
-2. **Monitor Dashboard**: View overall statistics and recent activities
-3. **Manage Reports**: Update report statuses, review submissions
-4. **View Residents**: Access the resident directory
-5. **Monitor Activity**: Check transaction history for system activities
-
-## Security Features
-
-- Password hashing with bcrypt
-- Session-based authentication
-- Role-based access control
-- Input validation and sanitization
-- SQL injection prevention with parameterized queries
-
-## Customization
-
-### Changing Default Admin Credentials
-Edit the `server.js` file in the `initializeDatabase()` function:
+### Simple Example
 
 ```javascript
-const hashedPassword = bcrypt.hashSync('newPassword', 10);
-db.run(`INSERT OR IGNORE INTO users 
-    (full_name, age, gender, username, password, contact_number, address, role) 
-    VALUES ('Administrator', 35, 'Other', 'admin', ?, '123-456-7890', 'Barangay Hall', 'admin')`, 
-    [hashedPassword]);
-```
+#!/usr/bin/env node
+const yargs = require('yargs/yargs')
+const { hideBin } = require('yargs/helpers')
+const argv = yargs(hideBin(process.argv)).argv
 
-### Modifying UI Colors
-Edit the `public/style.css` file to customize the color scheme:
-
-```css
-.header {
-    background-color: #your-color;
-}
-
-.sidebar {
-    background-color: #your-color;
+if (argv.ships > 3 && argv.distance < 53.5) {
+  console.log('Plunder more riffiwobbles!')
+} else {
+  console.log('Retreat from the xupptumblers!')
 }
 ```
 
-## Troubleshooting
+```bash
+$ ./plunder.js --ships=4 --distance=22
+Plunder more riffiwobbles!
 
-### Common Issues
+$ ./plunder.js --ships 12 --distance 98.7
+Retreat from the xupptumblers!
+```
 
-1. **MySQL Connection Error**
-   - Ensure MySQL server is running
-   - Check credentials in `db-config.js`
-   - Verify MySQL user has necessary privileges
-   - Common credentials:
-     - XAMPP/WAMP: username='root', password=''
-     - MAMP: username='root', password='root'
+> Note: `hideBin` is a shorthand for [`process.argv.slice(2)`](https://nodejs.org/en/knowledge/command-line/how-to-parse-command-line-arguments/). It has the benefit that it takes into account variations in some environments, e.g., [Electron](https://github.com/electron/electron/issues/4690).
 
-2. **Database Creation Failed**
-   - Make sure MySQL user has CREATE DATABASE privileges
-   - Check if database name conflicts with existing databases
-   - Try manually creating the database:
-     ```sql
-     CREATE DATABASE barangay_system;
-     ```
+### Complex Example
 
-3. **Port Already in Use**
-   - Change the port in `server.js`:
-   ```javascript
-   const PORT = process.env.PORT || 3001; // Use 3001 instead of 3000
-   ```
+```javascript
+#!/usr/bin/env node
+const yargs = require('yargs/yargs')
+const { hideBin } = require('yargs/helpers')
 
-4. **Session Issues**
-   - Clear browser cookies and cache
-   - Restart the server
+yargs(hideBin(process.argv))
+  .command('serve [port]', 'start the server', (yargs) => {
+    return yargs
+      .positional('port', {
+        describe: 'port to bind on',
+        default: 5000
+      })
+  }, (argv) => {
+    if (argv.verbose) console.info(`start server on :${argv.port}`)
+    serve(argv.port)
+  })
+  .option('verbose', {
+    alias: 'v',
+    type: 'boolean',
+    description: 'Run with verbose logging'
+  })
+  .parse()
+```
 
-5. **Permission Issues**
-   - Ensure MySQL user has full privileges on the database:
-     ```sql
-     GRANT ALL PRIVILEGES ON barangay_system.* TO 'your_user'@'localhost';
-     FLUSH PRIVILEGES;
-     ```
+Run the example above with `--help` to see the help for the application.
 
-## Support
+## Supported Platforms
 
-For issues or questions about the system, please contact the system administrator or check the console logs for error messages.
+### TypeScript
 
-## License
+yargs has type definitions at [@types/yargs][type-definitions].
 
-This project is licensed under the MIT License.
+```
+npm i @types/yargs --save-dev
+```
 
----
+See usage examples in [docs](/docs/typescript.md).
 
-**Note**: This system is designed for Barangay San Francisco but can be adapted for other barangays or local government units with minimal modifications.
-#   b a r a n g a y - s a n f r a n c i s c o - s y s t e m  
- 
+### Deno
+
+As of `v16`, `yargs` supports [Deno](https://github.com/denoland/deno):
+
+```typescript
+import yargs from 'https://deno.land/x/yargs/deno.ts'
+import { Arguments } from 'https://deno.land/x/yargs/deno-types.ts'
+
+yargs(Deno.args)
+  .command('download <files...>', 'download a list of files', (yargs: any) => {
+    return yargs.positional('files', {
+      describe: 'a list of files to do something with'
+    })
+  }, (argv: Arguments) => {
+    console.info(argv)
+  })
+  .strictCommands()
+  .demandCommand(1)
+  .parse()
+```
+
+### ESM
+
+As of `v16`,`yargs` supports ESM imports:
+
+```js
+import yargs from 'yargs'
+import { hideBin } from 'yargs/helpers'
+
+yargs(hideBin(process.argv))
+  .command('curl <url>', 'fetch the contents of the URL', () => {}, (argv) => {
+    console.info(argv)
+  })
+  .demandCommand(1)
+  .parse()
+```
+
+### Usage in Browser
+
+See examples of using yargs in the browser in [docs](/docs/browser.md).
+
+## Community
+
+Having problems? want to contribute? join our [community slack](http://devtoolscommunity.herokuapp.com).
+
+## Documentation
+
+### Table of Contents
+
+* [Yargs' API](/docs/api.md)
+* [Examples](/docs/examples.md)
+* [Parsing Tricks](/docs/tricks.md)
+  * [Stop the Parser](/docs/tricks.md#stop)
+  * [Negating Boolean Arguments](/docs/tricks.md#negate)
+  * [Numbers](/docs/tricks.md#numbers)
+  * [Arrays](/docs/tricks.md#arrays)
+  * [Objects](/docs/tricks.md#objects)
+  * [Quotes](/docs/tricks.md#quotes)
+* [Advanced Topics](/docs/advanced.md)
+  * [Composing Your App Using Commands](/docs/advanced.md#commands)
+  * [Building Configurable CLI Apps](/docs/advanced.md#configuration)
+  * [Customizing Yargs' Parser](/docs/advanced.md#customizing)
+  * [Bundling yargs](/docs/bundling.md)
+* [Contributing](/contributing.md)
+
+## Supported Node.js Versions
+
+Libraries in this ecosystem make a best effort to track
+[Node.js' release schedule](https://nodejs.org/en/about/releases/). Here's [a
+post on why we think this is important](https://medium.com/the-node-js-collection/maintainers-should-consider-following-node-js-release-schedule-ab08ed4de71a).
+
+[npm-url]: https://www.npmjs.com/package/yargs
+[npm-image]: https://img.shields.io/npm/v/yargs.svg
+[standard-image]: https://img.shields.io/badge/code%20style-standard-brightgreen.svg
+[standard-url]: http://standardjs.com/
+[conventional-commits-image]: https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow.svg
+[conventional-commits-url]: https://conventionalcommits.org/
+[slack-image]: http://devtoolscommunity.herokuapp.com/badge.svg
+[slack-url]: http://devtoolscommunity.herokuapp.com
+[type-definitions]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/yargs
+[coverage-image]: https://img.shields.io/nycrc/yargs/yargs
+[coverage-url]: https://github.com/yargs/yargs/blob/main/.nycrc
